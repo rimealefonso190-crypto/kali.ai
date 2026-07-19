@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaAI - مساعد تعلم اللغات الذكي</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- ========== شاشة التحميل ========== -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fas fa-language"></i>
+                <span>LinguaAI</span>
+            </div>
+            <div class="splash-loader">
+                <div class="loader-bar"></div>
+            </div>
+            <p>جارٍ تحميل مساعدك الذكي...</p>
+        </div>
+    </div>
+
+    <!-- ========== شاشة تسجيل الدخول ========== -->
+    <div id="auth-screen" class="screen hidden">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <i class="fas fa-language auth-logo"></i>
+                    <h1>LinguaAI</h1>
+                    <p>مساعدك الذكي لتعلم اللغات</p>
+                </div>
+
+                <!-- تبويبات تسجيل الدخول والتسجيل -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">تسجيل الدخول</button>
+                    <button class="auth-tab" data-tab="register">حساب جديد</button>
+                </div>
+
+                <!-- نموذج تسجيل الدخول -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email">
+                            <i class="fas fa-envelope"></i> البريد الإلكتروني
+                        </label>
+                        <input type="email" id="login-email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">
+                            <i class="fas fa-lock"></i> كلمة المرور
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                            <button type="button" class="toggle-password" tabindex="-1">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                    </button>
+                </form>
+
+                <!-- نموذج التسجيل -->
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-name">
+                            <i class="fas fa-user"></i> الاسم
+                        </label>
+                        <input type="text" id="register-name" placeholder="الاسم الكامل" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">
+                            <i class="fas fa-envelope"></i> البريد الإلكتروني
+                        </label>
+                        <input type="email" id="register-email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">
+                            <i class="fas fa-lock"></i> كلمة المرور
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" id="register-password" placeholder="••••••••" required minlength="6">
+                            <button type="button" class="toggle-password" tabindex="-1">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-language">
+                            <i class="fas fa-globe"></i> اللغة التي تريد تعلمها
+                        </label>
+                        <select id="register-language" required>
+                            <option value="">-- اختر اللغة --</option>
+                            <option value="english">الإنجليزية 🇬🇧</option>
+                            <option value="french">الفرنسية 🇫🇷</option>
+                            <option value="arabic">العربية 🇸🇦</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-level">
+                            <i class="fas fa-signal"></i> مستواك الحالي
+                        </label>
+                        <select id="register-level" required>
+                            <option value="">-- اختر المستوى --</option>
+                            <option value="beginner">مبتدئ</option>
+                            <option value="intermediate">متوسط</option>
+                            <option value="advanced">متقدم</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> إنشاء حساب
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== التطبيق الرئيسي ========== -->
+    <div id="app-screen" class="screen hidden">
+        <div class="app-layout">
+            <!-- الشريط الجانبي -->
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">
+                        <i class="fas fa-language"></i>
+                        <span>LinguaAI</span>
+                    </div>
+                    <button id="sidebar-toggle" class="sidebar-toggle" title="إغلاق القائمة">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- معلومات المستخدم -->
+                <div class="user-card">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <div class="user-info">
+                        <span class="user-name" id="sidebar-username">مستخدم</span>
+                        <span class="user-level-badge" id="sidebar-level">Lv. 1</span>
+                    </div>
+                </div>
+
+                <!-- قائمة التنقل -->
+                <nav class="sidebar-nav">
+                    <a href="#chat" class="nav-item active" data-page="chat">
+                        <i class="fas fa-comments"></i>
+                        <span>الدردشة</span>
+                    </a>
+                    <a href="#exercises" class="nav-item" data-page="exercises">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>التمارين</span>
+                    </a>
+                    <a href="#quiz" class="nav-item" data-page="quiz">
+                        <i class="fas fa-question-circle"></i>
+                        <span>اختبار</span>
+                    </a>
+                    <a href="#correction" class="nav-item" data-page="correction">
+                        <i class="fas fa-spell-check"></i>
+                        <span>تصحيح الأخطاء</span>
+                    </a>
+                    <a href="#progress" class="nav-item" data-page="progress">
+                        <i class="fas fa-chart-line"></i>
+                        <span>الإحصائيات</span>
+                    </a>
+                    <a href="#achievements" class="nav-item" data-page="achievements">
+                        <i class="fas fa-trophy"></i>
+                        <span>الإنجازات</span>
+                    </a>
+                </nav>
+
+                <!-- تذييل الشريط الجانبي -->
+                <div class="sidebar-footer">
+                    <button id="dark-mode-toggle" class="btn-icon" title="الوضع الليلي">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="api-key-btn" class="btn-icon" title="إعدادات API">
+                        <i class="fas fa-key"></i>
+                    </button>
+                    <button id="logout-btn" class="btn-icon" title="تسجيل الخروج">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="main-content">
+                <!-- رأس الصفحة -->
+                <header class="top-bar">
+                    <button id="mobile-menu-btn" class="btn-icon mobile-only" title="القائمة">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="page-title" id="page-title">الدردشة</h2>
+
+                    <!-- شريط XP و Streak -->
+                    <div class="top-bar-stats">
+                        <div class="streak-badge" id="streak-badge" title="Streak اليومي">
+                            <i class="fas fa-fire"></i>
+                            <span id="streak-count">0</span>
+                        </div>
+                        <div class="xp-bar-container">
+                            <div class="xp-bar" id="xp-bar"></div>
+                            <span class="xp-text" id="xp-text">0 / 100 XP</span>
+                        </div>
+                        <span class="level-badge" id="level-badge">Lv. 1</span>
+                    </div>
+                </header>
+
+                <!-- صفحات التطبيق -->
+                <div class="page-container">
+                    <!-- صفحة الدردشة -->
+                    <section id="chat-page" class="page active">
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="chat-welcome">
+                                    <i class="fas fa-robot"></i>
+                                    <h3>مرحباً بك في LinguaAI! 👋</h3>
+                                    <p>أنا مساعدك الذكي لتعلم اللغات. يمكنك سؤالي عن أي شيء يتعلق بتعلم اللغة!</p>
+                                    <div class="quick-actions">
+                                        <button class="quick-action" data-prompt="كيف أقول 'صباح الخير' بالإنجليزية؟">
+                                            🗣️ تعلم عبارات
+                                        </button>
+                                        <button class="quick-action" data-prompt="اشرح لي قاعدة الأزمنة في اللغة الإنجليزية">
+                                            📚 شرح القواعد
+                                        </button>
+                                        <button class="quick-action" data-prompt="صحح لي هذه الجملة: I go to school yesterday">
+                                            ✍️ تصحيح جملة
+                                        </button>
+                                        <button class="quick-action" data-prompt="أعطني 5 كلمات إنجليزية مهمة للمبتدئين">
+                                            📝 كلمات جديدة
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <div class="chat-input-wrapper">
+                                    <textarea id="chat-input" placeholder="اكتب سؤالك هنا..." rows="1"></textarea>
+                                    <button id="send-btn" class="btn btn-primary btn-circle" title="إرسال">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                                <div class="chat-toolbar">
+                                    <button class="toolbar-btn" title="تسجيل صوتي" id="voice-btn">
+                                        <i class="fas fa-microphone"></i>
+                                    </button>
+                                    <span class="typing-indicator hidden" id="typing-indicator">
+                                        <span class="dot"></span>
+                                        <span class="dot"></span>
+                                        <span class="dot"></span>
+                                        المعلم يكتب...
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- صفحة التمارين -->
+                    <section id="exercises-page" class="page">
+                        <div class="exercises-container">
+                            <div class="exercises-header">
+                                <h3>تمارين مخصصة لك</h3>
+                                <button id="generate-exercise-btn" class="btn btn-primary">
+                                    <i class="fas fa-wand-magic-sparkles"></i> توليد تمرين جديد
+                                </button>
+                            </div>
+                            <div class="exercise-filters">
+                                <select id="exercise-type">
+                                    <option value="vocabulary">كلمات</option>
+                                    <option value="grammar">قواعد</option>
+                                    <option value="reading">قراءة</option>
+                                    <option value="writing">كتابة</option>
+                                    <option value="listening">استماع</option>
+                                </select>
+                                <select id="exercise-difficulty">
+                                    <option value="easy">سهل</option>
+                                    <option value="medium">متوسط</option>
+                                    <option value="hard">صعب</option>
+                                </select>
+                            </div>
+                            <div class="exercise-content" id="exercise-content">
+                                <div class="empty-state">
+                                    <i class="fas fa-dumbbell"></i>
+                                    <p>اضغط على "توليد تمرين جديد" للحصول على تمرين مخصص حسب مستواك</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- صفحة الاختبار -->
+                    <section id="quiz-page" class="page">
+                        <div class="quiz-container">
+                            <div class="quiz-header">
+                                <h3>اختبر معلوماتك</h3>
+                                <select id="quiz-type">
+                                    <option value="vocabulary">كلمات</option>
+                                    <option value="grammar">قواعد</option>
+                                    <option value="mixed">مختلط</option>
+                                </select>
+                            </div>
+                            <div class="quiz-content" id="quiz-content">
+                                <div class="empty-state">
+                                    <i class="fas fa-question-circle"></i>
+                                    <p>اختر نوع الاختبار واضغط على "بدء الاختبار"</p>
+                                    <button id="start-quiz-btn" class="btn btn-primary">
+                                        <i class="fas fa-play"></i> بدء الاختبار
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- صفحة تصحيح الأخطاء -->
+                    <section id="correction-page" class="page">
+                        <div class="correction-container">
+                            <div class="correction-header">
+                                <h3>تصحيح الأخطاء اللغوية</h3>
+                                <p>اكتب جملاً باللغة التي تتعلمها وسأقوم بتصحيحها وشرح الأخطاء</p>
+                            </div>
+                            <div class="correction-input-area">
+                                <textarea id="correction-input" 
+                                    placeholder="اكتب جملتك هنا... مثلاً: I go to the market yesterday"></textarea>
+                                <button id="correct-btn" class="btn btn-primary">
+                                    <i class="fas fa-check-double"></i> صحح الآن
+                                </button>
+                            </div>
+                            <div class="correction-result" id="correction-result">
+                                <div class="empty-state">
+                                    <i class="fas fa-spell-check"></i>
+                                    <p>نتيجة التصحيح ستظهر هنا</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- صفحة الإحصائيات -->
+                    <section id="progress-page" class="page">
+                        <div class="progress-container">
+                            <h3>إحصائيات التقدم</h3>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <i class="fas fa-fire"></i>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="stat-streak">0</span>
+                                        <span class="stat-label">أيام Streak</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-star"></i>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="stat-xp">0</span>
+                                        <span class="stat-label">مجموع XP</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="stat-exercises">0</span>
+                                        <span class="stat-label">تمارين مكتملة</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-comments"></i>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="stat-messages">0</span>
+                                        <span class="stat-label">رسائل الدردشة</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="progress-chart-container">
+                                <h4>نشاطك الأسبوعي</h4>
+                                <div class="weekly-chart" id="weekly-chart">
+                                    <!-- الرسم البياني يملأ بـ JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- صفحة الإنجازات -->
+                    <section id="achievements-page" class="page">
+                        <div class="achievements-container">
+                            <h3>الإنجازات</h3>
+                            <div class="achievements-grid" id="achievements-grid">
+                                <!-- تملأ بـ JavaScript -->
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ========== نافذة إعدادات API Key ========== -->
+    <div id="api-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key"></i> إعدادات Google AI API</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-key-input">Google AI API Key</label>
+                    <input type="password" id="api-key-input" 
+                        placeholder="أدخل API Key الخاص بك من Google AI Studio">
+                    <small>احصل على المفتاح من <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a></small>
+                </div>
+                <div class="api-status" id="api-status"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="api-save-btn" class="btn btn-primary">
+                    <i class="fas fa-save"></i> حفظ
+                </button>
+                <button id="api-clear-btn" class="btn btn-outline">
+                    <i class="fas fa-trash"></i> مسح المفتاح
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== نافذة إشعار الإنجاز ========== -->
+    <div id="achievement-toast" class="toast hidden">
+        <i class="fas fa-trophy toast-icon"></i>
+        <div class="toast-body">
+            <strong id="toast-title">إنجاز جديد!</strong>
+            <span id="toast-message"></span>
+        </div>
+    </div>
+
+    <!-- ========== نافذة تأكيد ========== -->
+    <div id="confirm-dialog" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3 id="confirm-title">تأكيد</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-cancel" class="btn btn-outline">إلغاء</button>
+                <button id="confirm-ok" class="btn btn-primary">تأكيد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/exercises.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/correction.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

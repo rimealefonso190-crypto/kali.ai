@@ -1,0 +1,99 @@
+/* ============================================================
+   variables.css - متغيرات التصميم العامة
+   يحتوي على: الألوان، الخطوط، الأحجام، الظلال، الحركات
+   ============================================================ */
+
+:root {
+    /* ---- الألوان الأساسية ---- */
+    --primary: #6366f1;
+    --primary-light: #818cf8;
+    --primary-dark: #4f46e5;
+    --primary-bg: #eef2ff;
+
+    /* ---- ألوان النجاح والتحذير ---- */
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --warning: #f59e0b;
+    --warning-light: #fef3c7;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --info: #3b82f6;
+    --info-light: #dbeafe;
+
+    /* ---- ألوان النص والخلفية ---- */
+    --bg: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-sidebar: #1e1b4b;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
+
+    /* ---- ألوان XP والمستويات ---- */
+    --xp-bar-bg: #e2e8f0;
+    --xp-bar-fill: linear-gradient(90deg, #6366f1, #a855f7);
+    --gold: #f59e0b;
+    --silver: #94a3b8;
+    --bronze: #d97706;
+
+    /* ---- ألوان الإنجازات ---- */
+    --achievement-locked: #cbd5e1;
+    --achievement-unlocked: #fbbf24;
+
+    /* ---- الظلال ---- */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+    /* ---- نصف القطر ---- */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    /* ---- الخطوط ---- */
+    --font-family: 'Tajawal', sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+
+    /* ---- الأحجام ---- */
+    --sidebar-width: 260px;
+    --topbar-height: 64px;
+    --chat-input-height: 72px;
+
+    /* ---- الحركات ---- */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 350ms ease;
+}
+
+/* ============================================================
+   الوضع الليلي (Dark Mode) - متغيرات
+   ============================================================ */
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-sidebar: #0b0f1a;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border: #334155;
+    --border-light: #1e293b;
+    --primary-bg: #1e1b4b;
+    --xp-bar-bg: #334155;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    --success-light: #064e3b;
+    --warning-light: #78350f;
+    --danger-light: #7f1d1d;
+    --info-light: #1e3a5f;
+}

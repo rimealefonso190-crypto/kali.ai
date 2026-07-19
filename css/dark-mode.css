@@ -1,0 +1,90 @@
+/* ============================================================
+   dark-mode.css - الوضع الليلي
+   ============================================================ */
+
+/* تنسيقات خاصة بالوضع الليلي */
+[data-theme="dark"] .auth-container {
+    background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e1b4b 100%);
+}
+
+[data-theme="dark"] .splash-screen {
+    background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e1b4b 100%);
+}
+
+[data-theme="dark"] .chat-message.bot .message-bubble {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+[data-theme="dark"] .chat-message.bot .message-bubble pre {
+    background: #0f172a;
+}
+
+[data-theme="dark"] .message-bubble code {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .exercise-option {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+[data-theme="dark"] .exercise-option:hover {
+    background: #1e1b4b;
+    border-color: var(--primary);
+}
+
+[data-theme="dark"] .exercise-question {
+    background: #1e293b;
+}
+
+[data-theme="dark"] .generated-exercise h4 {
+    color: var(--primary-light);
+}
+
+[data-theme="dark"] .quick-action {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+[data-theme="dark"] .quick-action:hover {
+    background: #1e1b4b;
+}
+
+[data-theme="dark"] .correction-result,
+[data-theme="dark"] .quiz-content,
+[data-theme="dark"] .exercise-content,
+[data-theme="dark"] .progress-chart-container {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+[data-theme="dark"] .top-bar {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+[data-theme="dark"] .chat-input-area {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+    border-color: var(--primary-light);
+}
+
+[data-theme="dark"] .xp-bar-container {
+    background: #1e293b;
+    border-color: #334155;
+}
